@@ -1,0 +1,183 @@
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+
+    *{
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body{
+        height: 100vh;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    form{
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(15px);
+        padding: 30px 25px;
+        border-radius: 15px;
+        width: 340px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        animation: fadeIn 0.8s ease-in-out;
+        transition: transform 0.3s ease;
+    }
+
+    form:hover{
+        transform: translateY(-5px);
+    }
+
+    h1{
+        text-align: center;
+        color: white;
+        margin-bottom: 20px;
+        letter-spacing: 1px;
+    }
+
+    input{
+        width: 100%;
+        padding: 10px;
+        border-radius: 8px;
+        border: none;
+        margin-top: 5px;
+        margin-bottom: 10px;
+        outline: none;
+        font-size: 14px;
+        transition: 0.3s;
+    }
+
+    input:focus{
+        box-shadow: 0 0 8px #00f2fe;
+        transform: scale(1.02);
+    }
+
+    button{
+        padding: 10px 15px;
+        border: none;
+        border-radius: 8px;
+        background: linear-gradient(135deg, #00f2fe, #4facfe);
+        color: white;
+        font-size: 14px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover{
+        transform: scale(1.05);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+
+    span{
+        color: #ff4d4d;
+        font-size: 13px;
+        display: block;
+        margin-bottom: 5px;
+    }
+
+    @keyframes fadeIn{
+        from{
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to{
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+</style>
+
+
+</head>
+<body>
+
+    <form onsubmit="return fsubmit()" action="home.html">
+
+        <h1>Registration form</h1>
+
+        Name: <input type="text" id="name">
+        <span id="nameError"></span><br>
+
+        Email: <input type="text" id="email">
+        <span id="emailError"></span><br>
+
+        password: <input type="password" id="password">
+        <span id="pwdError"></span>
+        <button type="button" onclick="togglepassword()">show</button><br>
+
+        confirm password: <input type="password" id="cp">
+        <span id="cpError"></span><br>
+
+        <button type="submit">Registor</button>
+
+    </form>
+
+<script>
+
+function togglepassword(){
+    const pwd = document.getElementById("password")
+
+    if(pwd.type === "password"){
+        pwd.type = "text"
+    } else {
+        pwd.type = "password"
+    }
+}
+
+function fsubmit(){
+
+const name = document.getElementById("name").value
+const email = document.getElementById("email").value
+const password = document.getElementById("password").value
+const cp = document.getElementById("cp").value
+
+document.getElementById("nameError").innerText=""
+document.getElementById("emailError").innerText=""
+document.getElementById("pwdError").innerText=""
+document.getElementById("cpError").innerText=""
+
+// yaha se validation laga rahe hai 
+// ^ symbol ye start karta hai 
+// ^ - match the begining 
+// s - match any space 
+// + - match one or more occurrence of thr preding charactered group 
+// $ - match the end of the string
+
+const namep = /^[A-Za-z\s]+$/
+
+if(name===""){
+document.getElementById("nameError").innerText="fill the name"
+return false
+}
+
+if(!namep.test(name)){
+document.getElementById("nameError").innerText="Enter only character"
+return false
+}
+if(password !== cp){
+    document.getElementById("cpError").innerText="Password does not match"
+    return false
+}
+
+return true
+
+}
+
+</script>
+
+</body>
+</html>
